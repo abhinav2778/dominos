@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dominoes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Dashboard screen -->
+    <div id="screen-dashboard" class="screen active">
+      <div class="dashboard-bg">
+        <div class="pip-decoration"></div>
+      </div>
+      <div class="dashboard-content">
+        <div class="logo-block">
+          <div class="logo-tile tile-deco">
+            <div class="tile-half"><span class="pip"></span><span class="pip"></span></div>
+            <div class="tile-divider"></div>
+            <div class="tile-half"><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
+          </div>
+          <h1 class="logo-title">Dominoes</h1>
+          <p class="logo-sub">Classic Double-Six · 28 Tiles</p>
+        </div>
+
+        <div class="setup-card">
+          <h2>New Game</h2>
+
+          <div class="player-count-row">
+            <label>Number of Players</label>
+            <div class="count-stepper">
+              <button id="btn-minus" class="stepper-btn" onclick="adjustPlayers(-1)">−</button>
+              <span id="player-count-display">2</span>
+              <button id="btn-plus" class="stepper-btn" onclick="adjustPlayers(1)">+</button>
+            </div>
+          </div>
+
+          <div id="player-names-list" class="player-names-list"></div>
+
+          <div class="mode-row">
+            <label>Game Mode</label>
+            <div class="mode-options">
+              <button class="mode-btn active" data-mode="classic" onclick="selectMode(this)">Classic</button>
+              <button class="mode-btn" data-mode="block" onclick="selectMode(this)">Block</button>
+            </div>
+          </div>
+
+          <button class="btn-start" onclick="startGame()">Deal Tiles &amp; Play</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game screen -->
+    <div id="screen-game" class="screen">
+      <header class="game-header">
+        <button class="btn-back" onclick="backToDashboard()">← Menu</button>
+        <span id="game-title" class="game-title">Dominoes</span>
+        <button class="btn-rules" onclick="toggleRules()">Rules</button>
+      </header>
+
+      <div id="rules-panel" class="rules-panel hidden">
+        <h3>How to Play</h3>
+        <ul>
+          <li>The player with the highest double starts, or the heaviest tile.</li>
+          <li>Match a tile to either open end of the chain.</li>
+          <li>If you can't play, draw from the boneyard (if available). In Block mode, pass your turn.</li>
+          <li>First player to empty their hand wins! If blocked, the player with the lowest pip total wins.</li>
+        </ul>
+        <button onclick="toggleRules()">Close</button>
+      </div>
+
+      <div class="game-layout">
+        <!-- Players sidebar -->
+        <aside class="players-panel" id="players-panel"></aside>
+
+        <!-- Board area -->
+        <main class="board-area">
+          <div class="boneyard-bar">
+            <span class="boneyard-label">Boneyard</span>
+            <span id="boneyard-count" class="boneyard-count">0</span>
+            <button id="btn-draw" class="btn-draw" onclick="drawTile()">Draw</button>
+          </div>
+          <div id="board" class="board">
+            <div class="board-hint" id="board-hint">Waiting for first tile…</div>
+            <div id="board-chain" class="board-chain"></div>
+          </div>
+        </main>
+      </div>
+
+      <!-- Current player's hand -->
+      <div class="hand-area" id="hand-area">
+        <div class="hand-label" id="hand-label">Your Hand</div>
+        <div class="hand-tiles" id="hand-tiles"></div>
+        <div class="hand-actions">
+          <button id="btn-pass" class="btn-pass hidden" onclick="passTurn()">Pass Turn</button>
+        </div>
+      </div>
+
+      <!-- Message toast -->
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <!-- Win screen -->
+    <div id="screen-win" class="screen">
+      <div class="win-content">
+        <div class="win-trophy">🏆</div>
+        <h2 id="win-title">Player 1 Wins!</h2>
+        <p id="win-subtitle" class="win-subtitle"></p>
+        <div id="win-scores" class="win-scores"></div>
+        <button class="btn-start" onclick="backToDashboard()">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
